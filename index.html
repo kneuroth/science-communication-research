@@ -178,12 +178,14 @@
         appState: scene.appState,
         files,
       },
-      // Open on the frame named "start", or on the whole wall if there isn't one.
+      // Open on the frame named "most recent", or on the whole wall if there isn't one.
       excalidrawAPI: (api) =>
         requestAnimationFrame(() => {
           const start = api
             .getSceneElements()
-            .find((e) => e.type === "frame" && e.name === "start");
+            .find(
+              (e) => e.type === "frame" && e.name?.trim().toLowerCase() === "most recent",
+            );
           api.scrollToContent(start, { fitToContent: true, animate: false });
         }),
       viewModeEnabled: true,

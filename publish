@@ -1,0 +1,21 @@
+#!/bin/sh
+# Sync the wall from the vault, then commit and push it.
+# The sync runs here, before `git commit`, because git decides whether there is
+# anything to commit before the pre-commit hook gets a chance to stage wall/.
+set -e
+cd "$(dirname "$0")"
+
+if [ ! -e source.md ]; then
+  echo "source.md is missing or broken; re-link it (see AGENTS.local.md)." >&2
+  exit 1
+fi
+
+hooks/pre-commit
+
+if git diff --cached --quiet; then
+  echo "Wall unchanged; nothing to publish."
+  exit 0
+fi
+
+git commit -m "${1:-Update research wall}"
+git push
